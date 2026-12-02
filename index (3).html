@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Город говорит здесь — Форум</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="forum-page">
+
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand font-weight-bold" href="#" id="brandLink">Город говорит здесь</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active" id="navForum"><a class="nav-link" href="#">Форум</a></li>
+                <li class="nav-item" id="navMembers"><a class="nav-link" href="#">Участники</a></li>
+                <li class="nav-item" id="navRules"><a class="nav-link" href="#">Правила</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="hero-section">
+        <h1 class="display-4 font-weight-bold">Добро пожаловать</h1>
+        <p class="lead">Обсуждайте новости, задавайте вопросы и находите единомышленников рядом.</p>
+        <div class="mt-4">
+            <span class="badge badge-pill p-2 mr-2" id="membersCount">👥 18 420 участников</span>
+            <span class="badge badge-pill p-2" id="onlineBadge">🟢 Наше сообщество в эфире</span>
+        </div>
+        <p class="mt-3 small hero-subtext">Место для добрых разговоров, полезных советов и городских открытий.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-2 d-none d-lg-block">
+            <div class="left-sidebar-icons">
+                <a href="#" class="side-item active" data-section="home">
+                    <span class="side-emoji">🏠</span>
+                    <span class="side-label">Главная</span>
+                </a>
+                <a href="#" class="side-item" data-section="discussions">
+                    <span class="side-emoji">💬</span>
+                    <span class="side-label">Обсуждения</span>
+                </a>
+                <a href="#" class="side-item" data-section="events">
+                    <span class="side-emoji">📅</span>
+                    <span class="side-label">События</span>
+                </a>
+                <a href="#" class="side-item" data-section="tags">
+                    <span class="side-emoji">🏷️</span>
+                    <span class="side-label">Теги</span>
+                </a>
+                <a href="#" class="side-item" data-section="members">
+                    <span class="side-emoji">👥</span>
+                    <span class="side-label">Участники</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="d-flex justify-content-between align-items-center mb-3 forum-meta">
+                <div><strong class="meta-strong">1 248 тем</strong> • <span>24,8 тыс.</span> сообщений</div>
+                <div id="onlineNow">386 участников онлайн</div>
+            </div>
+
+            <h5 class="mb-3 font-weight-bold section-title-white" id="sectionTitle">Свежие обсуждения</h5>
+
+            <div class="search-wrap mb-3">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text search-icon">🔍</span>
+                    </div>
+                    <input type="text" id="searchInput" class="form-control search-input" placeholder="Поиск по темам, авторам, тегам…" autocomplete="off">
+                    <div class="input-group-append">
+                        <button class="btn search-clear" type="button" id="searchClear" style="display:none;">✕</button>
+                    </div>
+                </div>
+                <div class="search-hint small mt-1" id="searchHint"></div>
+            </div>
+
+            <div class="mb-3 filter-group" id="filterBar">
+                <button class="btn btn-sm rounded-pill px-3 mr-2 filter-btn active-filter" data-filter="all">Все</button>
+                <button class="btn btn-sm rounded-pill px-3 mr-2 filter-btn" data-filter="news">Новости</button>
+                <button class="btn btn-sm rounded-pill px-3 mr-2 filter-btn" data-filter="questions">Вопросы</button>
+                <button class="btn btn-sm rounded-pill px-3 mr-2 filter-btn" data-filter="events">События</button>
+                <button class="btn btn-sm rounded-pill px-3 filter-btn" data-filter="announcements">Объявления</button>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="small results-info" id="resultsInfo"></div>
+                <div class="d-flex align-items-center">
+                    <span class="small sort-label mr-2">Сортировать:</span>
+                    <select id="sortSelect" class="form-control form-control-sm sort-select">
+                        <option value="fresh">Сначала свежие</option>
+                        <option value="replies">По числу ответов</option>
+                        <option value="alpha">По алфавиту</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="cardsContainer">
+                <div class="card forum-card p-3" data-category="news" data-replies="48" data-time="8">
+                    <div class="card-body p-0">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="avatar mr-2">АВ</div>
+                            <div><span class="badge badge-primary">Новости города</span><small class="ml-2 text-muted-soft">Анна Ветрова</small></div>
+                        </div>
+                        <h5 class="card-title font-weight-bold">Изменения маршрутов транспорта с 15 сентября</h5>
+                        <p class="card-text">Собрали официальные схемы, новые остановки и ответы департамента транспорта.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div><span class="badge tag-badge">#город</span><span class="badge tag-badge">#транспорт</span></div>
+                            <small class="text-muted-soft">48 ответов • 8 мин назад</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card forum-card p-3" data-category="announcements" data-replies="126" data-time="24">
+                    <div class="card-body p-0">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="avatar mr-2">МО</div>
+                            <div><span class="badge badge-success">Благоустройство</span><small class="ml-2 text-muted-soft">Михаил Орлов</small></div>
+                        </div>
+                        <h5 class="card-title font-weight-bold">Как мы благоустроили двор вместе с соседями</h5>
+                        <p class="card-text">Делюсь сметой, контактами подрядчиков и фотографиями до и после.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div><span class="badge tag-badge">#двор</span><span class="badge tag-badge">#опыт</span></div>
+                            <small class="text-muted-soft">126 ответов • 24 мин назад</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card forum-card p-3" data-category="questions" data-replies="14" data-time="43">
+                    <div class="card-body p-0">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="avatar mr-2">ЕС</div>
+                            <div><span class="badge badge-warning">Вопросы и помощь</span><span class="badge badge-success ml-2">Решено</span><small class="ml-2 text-muted-soft">Елена Соколова</small></div>
+                        </div>
+                        <h5 class="card-title font-weight-bold">Где быстро оформить справку для детского сада?</h5>
+                        <p class="card-text">Нужна свежая информация по записи через МФЦ или городской портал.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div><span class="badge tag-badge">#справки</span><span class="badge tag-badge">#МФЦ</span></div>
+                            <small class="text-muted-soft">14 ответов • 43 мин назад</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card forum-card p-3" data-category="events" data-replies="32" data-time="60">
+                    <div class="card-body p-0">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="avatar mr-2">ИР</div>
+                            <div><span class="badge badge-danger">Афиша</span><span class="badge badge-danger ml-2">Новое</span><small class="ml-2 text-muted-soft">Илья Романов</small></div>
+                        </div>
+                        <h5 class="card-title font-weight-bold">Куда сходить с детьми в эти выходные</h5>
+                        <p class="card-text">Фестивали, бесплатные мастер-классы и спектакли — добавляйте свои варианты.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div><span class="badge tag-badge">#дети</span><span class="badge tag-badge">#выходные</span></div>
+                            <small class="text-muted-soft">32 ответа • 1 ч назад</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card forum-card p-3" data-category="events" data-replies="9" data-time="120">
+                    <div class="card-body p-0">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="avatar mr-2">ДК</div>
+                            <div><span class="badge badge-info">События</span><small class="ml-2 text-muted-soft">Дарья Ким</small></div>
+                        </div>
+                        <h5 class="card-title font-weight-bold">Обмен книгами у центральной библиотеки</h5>
+                        <p class="card-text">В субботу устраиваем осенний своп. Приносите книги в хорошем состоянии.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div><span class="badge tag-badge">#книги</span><span class="badge tag-badge">#библиотека</span></div>
+                            <small class="text-muted-soft">9 ответов • 2 ч назад</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="emptyFilter" class="text-center py-4" style="display:none;">
+                <p class="mb-1 empty-text">😕 По вашему запросу ничего не найдено.</p>
+                <button class="btn btn-sm rounded-pill mt-2 btn-outline-secondary" id="resetFilter">Показать все</button>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card sidebar-card p-3" id="tagsBlock">
+                <div class="card-body p-0">
+                    <h6 class="font-weight-bold mb-3">🏷️ Популярные теги</h6>
+                    <div id="tagCloud">
+                        <span class="badge tag-badge tag-clickable" data-tag="город">#город 128</span>
+                        <span class="badge tag-badge tag-clickable" data-tag="советы">#советы 96</span>
+                        <span class="badge tag-badge tag-clickable" data-tag="события">#события 74</span>
+                        <span class="badge tag-badge tag-clickable" data-tag="техника">#техника 51</span>
+                        <span class="badge tag-badge tag-clickable" data-tag="работа">#работа 43</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card sidebar-card p-3">
+                <div class="card-body p-0">
+                    <h6 class="font-weight-bold mb-3">Сейчас онлайн <span class="badge badge-success ml-2" id="onlineBadgeSidebar">386</span></h6>
+                    <div class="d-flex align-items-center mb-3 online-user" data-user="Анна Крылова">
+                        <div class="avatar mr-2">АК</div>
+                        <div><div class="font-weight-bold small text-white">Анна Крылова</div><div class="small text-muted-soft">отвечает в теме</div></div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3 online-user" data-user="Михаил Ветров">
+                        <div class="avatar mr-2">МВ</div>
+                        <div><div class="font-weight-bold small text-white">Михаил Ветров</div><div class="small text-muted-soft">читает «Город»</div></div>
+                    </div>
+                    <div class="d-flex align-items-center online-user" data-user="Елена Соколова">
+                        <div class="avatar mr-2">ЕС</div>
+                        <div><div class="font-weight-bold small text-white">Елена Соколова</div><div class="small text-muted-soft">была активна сейчас</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card sidebar-card p-3">
+                <div class="card-body p-0">
+                    <h6 class="font-weight-bold mb-2">Правила форума</h6>
+                    <p class="small mb-3 text-muted-soft">Уважайте собеседников, проверяйте факты и выбирайте подходящий раздел.</p>
+                    <a href="#" class="btn btn-outline-dark btn-sm btn-block" id="rulesBtn">Читать все правила →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center py-4 mt-5 border-top">
+    <p class="small mb-0 text-muted-soft">© 2026 Форум «Город говорит здесь». Все права защищены.</p>
+</footer>
+
+<div class="modal fade" id="rulesModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title font-weight-bold">Правила форума</h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <ol class="pl-3 mb-0 small" style="line-height:1.8;">
+                    <li>Уважайте собеседников и не переходите на личности.</li>
+                    <li>Проверяйте факты перед публикацией.</li>
+                    <li>Выбирайте подходящий раздел для вашей темы.</li>
+                    <li>Не публикуйте рекламу и спам без согласования.</li>
+                    <li>Соблюдайте законодательство и авторские права.</li>
+                    <li>Модераторы вправе переносить и закрывать темы.</li>
+                </ol>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-sm rounded-pill px-4" data-dismiss="modal">Понятно</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast" style="position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(120px); background:#4a7fc1; color:#fff; padding:12px 22px; border-radius:999px; font-size:.9rem; font-weight:500; box-shadow:0 6px 20px rgba(0,0,0,.45); transition:transform .3s ease, opacity .3s ease; opacity:0; z-index:2000; pointer-events:none;"></div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    'use strict';
+
+    var toastEl = document.getElementById('toast');
+    var toastTimer = null;
+    function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.style.opacity = '1';
+        toastEl.style.transform = 'translateX(-50%) translateY(0)';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+            toastEl.style.opacity = '0';
+            toastEl.style.transform = 'translateX(-50%) translateY(120px)';
+        }, 2200);
+    }
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#cardsContainer .forum-card'));
+    var cardsContainer = document.getElementById('cardsContainer');
+    var emptyFilter = document.getElementById('emptyFilter');
+    var sectionTitle = document.getElementById('sectionTitle');
+    var searchInput = document.getElementById('searchInput');
+    var searchClear = document.getElementById('searchClear');
+    var searchHint = document.getElementById('searchHint');
+    var resultsInfo = document.getElementById('resultsInfo');
+    var sortSelect = document.getElementById('sortSelect');
+    var filterBtns = document.querySelectorAll('.filter-btn');
+
+    var filterTitles = { all: 'Свежие обсуждения', news: 'Новости', questions: 'Вопросы', events: 'События', announcements: 'Объявления' };
+    var currentFilter = 'all';
+    var currentQuery = '';
+
+    cards.forEach(function(card) {
+        card.setAttribute('data-search', card.textContent.toLowerCase().replace(/\s+/g, ' ').trim());
+    });
+
+    function matchesQuery(card, q) {
+        if (!q) return true;
+        var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+        var text = card.getAttribute('data-search');
+        return terms.every(function(t) { return text.indexOf(t) !== -1; });
+    }
+
+    function applySort() {
+        var mode = sortSelect.value;
+        var sorted = cards.slice();
+        if (mode === 'replies') {
+            sorted.sort(function(a, b) { return (+b.dataset.replies || 0) - (+a.dataset.replies || 0); });
+        } else if (mode === 'alpha') {
+            sorted.sort(function(a, b) {
+                var ta = a.querySelector('.card-title').textContent.trim().toLowerCase();
+                var tb = b.querySelector('.card-title').textContent.trim().toLowerCase();
+                return ta.localeCompare(tb, 'ru');
+            });
+        } else {
+            sorted.sort(function(a, b) { return (+a.dataset.time || 0) - (+b.dataset.time || 0); });
+        }
+        sorted.forEach(function(card) { cardsContainer.appendChild(card); });
+    }
+
+    function applyFilterAndSearch() {
+        var visibleCount = 0;
+        cards.forEach(function(card) {
+            var matchCategory = (currentFilter === 'all') || (card.getAttribute('data-category') === currentFilter);
+            var matchSearch = matchesQuery(card, currentQuery);
+            var show = matchCategory && matchSearch;
+            card.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
+        });
+        emptyFilter.style.display = visibleCount === 0 ? 'block' : 'none';
+        sectionTitle.textContent = currentQuery ? 'Результаты поиска' : (filterTitles[currentFilter] || 'Обсуждения');
+        searchHint.textContent = currentQuery
+            ? 'Найдено: ' + visibleCount + ' из ' + cards.length + ' по запросу «' + currentQuery + '»'
+            : '';
+        resultsInfo.textContent = visibleCount + ' тем показано';
+        searchClear.style.display = currentQuery ? 'inline-block' : 'none';
+    }
+
+    function setActiveFilterBtn(filter) {
+        filterBtns.forEach(function(b) {
+            b.classList.remove('active-filter');
+            b.classList.add('btn-outline-secondary');
+            if (b.getAttribute('data-filter') === filter) {
+                b.classList.add('active-filter');
+                b.classList.remove('btn-outline-secondary');
+            }
+        });
+    }
+
+    filterBtns.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            currentFilter = this.getAttribute('data-filter');
+            setActiveFilterBtn(currentFilter);
+            applyFilterAndSearch();
+        });
+    });
+
+    searchInput.addEventListener('input', function() {
+        currentQuery = this.value.trim();
+        applyFilterAndSearch();
+    });
+    searchClear.addEventListener('click', function() {
+        searchInput.value = '';
+        currentQuery = '';
+        applyFilterAndSearch();
+        searchInput.focus();
+    });
+
+    sortSelect.addEventListener('change', function() {
+        applySort();
+        applyFilterAndSearch();
+    });
+
+    document.getElementById('resetFilter').addEventListener('click', function() {
+        searchInput.value = '';
+        currentQuery = '';
+        currentFilter = 'all';
+        setActiveFilterBtn('all');
+        applyFilterAndSearch();
+    });
+
+    cards.forEach(function(card) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', function() {
+            var title = this.querySelector('.card-title');
+            showToast('📖 Открыта тема: «' + (title ? title.textContent.trim() : 'обсуждение') + '»');
+        });
+    });
+
+    var sideItems = document.querySelectorAll('.side-item');
+    var sideMap = {
+        home: { title: 'Свежие обсуждения', filter: 'all' },
+        discussions: { title: 'Все обсуждения', filter: 'all' },
+        events: { title: 'События', filter: 'events' },
+        tags: { title: 'Обсуждения по тегам', filter: 'all' },
+        members: { title: 'Участники', filter: 'all' }
+    };
+
+    sideItems.forEach(function(item) {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            sideItems.forEach(function(i) { i.classList.remove('active'); });
+            this.classList.add('active');
+            var section = this.getAttribute('data-section');
+            var cfg = sideMap[section] || sideMap.home;
+
+            if (section === 'tags') {
+                var tagsBlock = document.getElementById('tagsBlock');
+                tagsBlock.classList.add('highlight-pulse');
+                tagsBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(function() { tagsBlock.classList.remove('highlight-pulse'); }, 1600);
+                showToast('🏷️ Популярные теги — справа');
+                return;
+            }
+            if (section === 'members') {
+                showToast('👥 Участники: 18 420 человек');
+                return;
+            }
+            currentFilter = cfg.filter;
+            setActiveFilterBtn(currentFilter);
+            applyFilterAndSearch();
+            sectionTitle.textContent = cfg.title;
+            showToast('📍 ' + cfg.title);
+        });
+    });
+
+    document.getElementById('brandLink').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('🏙️ Добро пожаловать на форум!');
+    });
+
+    document.getElementById('navForum').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.navbar-nav .nav-item').forEach(function(n) { n.classList.remove('active'); });
+        this.classList.add('active');
+        showToast('Вы уже на форуме');
+    });
+    document.getElementById('navMembers').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.navbar-nav .nav-item').forEach(function(n) { n.classList.remove('active'); });
+        this.classList.add('active');
+        showToast('👥 Участники: 18 420 человек');
+    });
+    document.getElementById('navRules').addEventListener('click', function(e) {
+        e.preventDefault();
+        $('#rulesModal').modal('show');
+    });
+
+    document.getElementById('rulesBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        $('#rulesModal').modal('show');
+    });
+
+    document.querySelectorAll('.tag-clickable').forEach(function(tag) {
+        tag.addEventListener('click', function(e) {
+            e.preventDefault();
+            var t = this.getAttribute('data-tag');
+            searchInput.value = '#' + t;
+            currentQuery = '#' + t;
+            applyFilterAndSearch();
+            showToast('🏷️ Поиск по тегу: #' + t);
+            searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    });
+
+    document.querySelectorAll('.online-user').forEach(function(user) {
+        user.style.cursor = 'pointer';
+        user.addEventListener('click', function() {
+            showToast('👤 ' + this.getAttribute('data-user') + ' — профиль');
+        });
+    });
+
+    var onlineNowEl = document.getElementById('onlineNow');
+    var onlineSidebar = document.getElementById('onlineBadgeSidebar');
+    var currentOnline = 386;
+    setInterval(function() {
+        var delta = Math.floor(Math.random() * 5) - 2;
+        currentOnline = Math.max(300, currentOnline + delta);
+        if (onlineNowEl) onlineNowEl.textContent = currentOnline + ' участников онлайн';
+        if (onlineSidebar) onlineSidebar.textContent = currentOnline;
+    }, 5000);
+
+    applySort();
+    applyFilterAndSearch();
+    setTimeout(function() { showToast('💡 Иконки слева подписаны, теги справа кликабельны'); }, 800);
+});
+</script>
+</body>
+</html>
